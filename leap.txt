@@ -1,0 +1,14 @@
+#!/bin/bash
+
+read -p "Enter year: " year
+
+if (( (year % 400 == 0) || (year % 4 == 0 && year % 100 != 0) ))
+then
+    tput blink
+    echo "$year is a Leap Year"
+    tput sgr0
+else
+    tput blink
+    echo "$year is NOT a Leap Year"
+    tput sgr0
+fi

@@ -1,0 +1,34 @@
+#!/bin/bash
+
+read -p "Enter file name: " file
+
+if [ ! -f "$file" ]; then
+    echo "File does not exist"
+    exit 1
+fi
+
+cp "$file" "$file.bak"
+
+read -p "Modify the file and press enter..." temp
+
+diff "$file" "$file.bak"
+
+if [ $? -eq 0 ]; then
+    echo "File is NOT modified"
+else
+    echo "File IS modified"
+fi
+
+rm "$file.bak"
+
+
+
+
+1. take file name as input:
+2. check is correct or not:
+
+3. make copy i.e  backup of that file
+4. modify the original file in different window/terminal
+5. take the difference between the files
+6. check diff: if 0 then unmodified else modified
+7. delete the 

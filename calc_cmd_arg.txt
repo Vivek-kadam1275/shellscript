@@ -1,0 +1,17 @@
+#!/bin/bash
+
+op=$1
+n1=$2
+n2=$3
+
+case $op in
+    add) echo $(($n1 + $n2)) ;;
+    sub) echo $(($n1 - $n2)) ;;
+    mul) echo $(($n1 * $n2)) ;;
+    div) echo $(($n1 / $n2)) ;;
+    *) echo "Usage: ./calc.sh add|sub|mul|div num1 num2" ;;
+esac
+
+
+
+./calc.sh add 10 20

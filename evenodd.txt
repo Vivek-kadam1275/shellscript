@@ -1,0 +1,15 @@
+#!/bin/bash
+
+tput setaf 1
+read -p "Enter number: " n
+tput sgr0
+
+tput setaf 4
+tput blink
+if (( n % 2 == 0 ))
+then
+    echo "Even Number"
+else
+    echo "Odd Number"
+fi
+tput sgr0

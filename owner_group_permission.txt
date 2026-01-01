@@ -1,0 +1,11 @@
+groupadd projectgrp
+usermod -aG projectgrp ramesh
+usermod -aG projectgrp roshani
+ mkdir /project
+chown mohan:projectgrp /project
+chmod 770 /project
+
+
+
+✔ Owner + group → full access
+❌ Others → no access

@@ -1,0 +1,22 @@
+// CREATE shared folder 
+mkdir /shared
+
+//create sales and purchase folder inside the mkdir
+mkdir /shared/sales /shared/purchase
+
+
+// change ownser for this directories
+chown ramesh /shared/sales   // ramesh will owner of this sales folder 
+chown roshani /shared/purchase  // roshani will be owner of this purchase folder 
+
+chmod 700 /shared/sales
+chmod 700 /shared/purchase
+
+
+				// SWITCH THE USER
+su - Ramesh   // it is used to switch the user
+
+
+
+
+

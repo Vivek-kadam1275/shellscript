@@ -1,0 +1,117 @@
+						// SHEBANG OPERATOR WITH BASH	
+
+#!/bin/bash  : this is to tell os that this are bash commands:
+# This is a comment
+
+
+
+
+
+						// PERMISSION CHANGE COMMANDS
+
+To get "Read + Write + Execute," you add them together:  4  +  2  +  1
+							READ+ WRITE+EXECUTE
+chmod +x script.sh   : this is to change mode of file: and give permission of execution to all people
+		     : each file has permission of 
+chmod 777 script.sh: to give all read , write and execute permission To everyone (Owner, Group, and Others) full permissions:
+chmod 700 script.sh    : ALL PERMISSION TO OWNER ONLY.
+
+
+
+						// IF CONDITION 
+
+if (( (year % 400 == 0) || (year % 4 == 0 && year % 100 != 0) ))
+				
+(( )) 			// ARE USED FOR ARITHMETIC EVALUATION AND GIVE SPACE AFTER THAT
+
+
+
+
+						// IF ELSE CONDITIONAL STATEMENT
+if  	
+then
+else
+fi
+
+						//TERMINAL OUTPUT VISUALIZATION COMMANDS
+
+  tput blink   //blink the o/p line
+  tput sgr0    // reset to zero
+ 
+
+
+						// PRINT AND TAKE INPUT IN SAME LINE
+read -p "Enter year: " year   			// INPUT WILL BE STORED IN VARIABLE year
+
+
+
+
+
+ Operation,[ ] (Test),(( )) (Arithmetic)
+Less than or equal,[ $a -le $n ],(( a <= n ))
+Greater than,[ $a -gt $n ],(( a > n ))
+Equal to,[ $a -eq $n ],(( a == n ))
+Not equal,[ $a -ne $n ],(( a != n ))
+
+
+
+					// CREATE  FUNCTION
+add() {
+    echo "Addition = $(($1 + $2))"   // $1 AND $2 WILL ACT AS PARAMETERS .........parameters are one based
+}
+
+
+
+					// HOW TO CALL A FUNCTION IN NEXT LINE
+add 4 5    // this will call function add and pass 4 and 5 as arguments
+
+
+
+					
+					// HOW TO CREATE A SWITCH CASE:
+
+case $op in
+    add) add $n1 $n2 ;;		// add)  is case  and ;; is used for break in that case
+    sub) sub $n1 $n2 ;;
+    mul) mul $n1 $n2 ;;
+    div) div $n1 $n2 ;;
+    *) echo "Invalid operation" ;;	// *) is for default case
+esac			// end of case
+
+
+
+					
+				      // how to pass command line arguments and use in shell file
+
+./calc.sh add 10 20   // add will be passed to $1, 10 will be passed to $2 and 20 will be passed to $3
+
+#!/bin/bash
+
+
+op=$1
+n1=$2
+n2=$3
+case $op in
+    add) echo $(($n1 + $n2)) ;;
+    sub) echo $(($n1 - $n2)) ;;
+    mul) echo $(($n1 * $n2)) ;;
+    div) echo $(($n1 / $n2)) ;;
+    *) echo "Usage: ./calc.sh add|sub|mul|div num1 num2" ;;
+esac
+
+				
+				
+					
+				// HOW TO CHANEG COLOR OF TEXT
+tput setaf 1    // terminal output's set foreground color
+
+
+				// HOW TO PIPE LINE THE MESSAGE
+echo "scale=2; sqrt($n)" | bc
+// bc stands for built in basic calculator
+// echo is used for pipelining
+// scale is for 2 decimal precision
+// | is used for inputing left message and sending to right side i.e bc
+
+
+

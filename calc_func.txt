@@ -1,0 +1,29 @@
+#!/bin/bash
+
+add() {
+    echo "Addition = $(($1 + $2))"
+}
+
+sub() {
+    echo "Subtraction = $(($1 - $2))"
+}
+
+mul() {
+    echo "Multiplication = $(($1 * $2))"
+}
+
+div() {
+    echo "Division = $(($1 / $2))"
+}
+
+read -p "Enter number 1: " n1
+read -p "Enter number 2: " n2
+read -p "Enter operation (add/sub/mul/div): " op
+
+case $op in
+    add) add $n1 $n2 ;;
+    sub) sub $n1 $n2 ;;
+    mul) mul $n1 $n2 ;;
+    div) div $n1 $n2 ;;
+    *) echo "Invalid operation" ;;
+esac
